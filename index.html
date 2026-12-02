@@ -1045,7 +1045,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
             <label>姓名 / 公司名稱<input type="text" name="name" autocomplete="name" required></label>
             <label>聯絡電話<input type="tel" name="phone" autocomplete="tel" required></label>
           </div>
-          <label>電子信箱<input type="email" name="email" autocomplete="email"></label>
+          <div class="form-row">
+            <label>電子信箱<input type="email" name="email" autocomplete="email"></label>
+            <label>LINE ID<input type="text" name="line_id" autocomplete="off" placeholder="選填，方便我們用 LINE 聯繫您"></label>
+          </div>
           <label>洽詢類型
             <select name="topic">
               <option>工程合作</option>
