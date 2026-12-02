@@ -570,6 +570,133 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}.reading-progress{display:none}}
 @media print{.js .reveal{opacity:1;transform:none;animation:none}.reading-progress,.scroll-cue{display:none}}
 </style>
+<style id="responsive-refine">
+/* ===== 質感與自適應優化 ===== */
+:root{--gutter:clamp(18px,4.5vw,48px);--container:min(1180px,calc(100vw - var(--gutter)*2))}
+@media(min-width:1600px){:root{--container:min(1280px,calc(100vw - 160px))}.header-inner{width:min(1440px,calc(100vw - 96px))}}
+body{text-rendering:optimizeLegibility;font-feature-settings:"palt" 0}
+h1,h2,h3{text-wrap:balance}
+p,small,address{text-wrap:pretty;line-break:strict}
+.section{padding:clamp(76px,9vw,126px) 0}
+.contact{padding:clamp(80px,9vw,125px) 0}
+.section-heading h2{font-size:clamp(32px,4.4vw,60px)}
+.contact h2{font-size:clamp(34px,4.1vw,58px);line-height:1.22}
+.news-intro h2{font-size:clamp(34px,4.6vw,64px)}
+img{height:auto}
+.project-card img,.image-frame img,.vision-card-image img,.honor-media img,.hero-backdrop{height:100%}
+/* 觸控裝置：不做滑過位移，避免點擊後卡住 */
+@media(hover:none){.service-card:hover,.honor-card:hover,.history-card:hover,.profile-facts article:hover,.button:hover{transform:none}.project-card:hover img,.image-frame:hover img{transform:none}}
+
+/* ---- 筆電 / 小桌機 ---- */
+@media(min-width:841px) and (max-width:1200px){.primary-nav{gap:20px}.primary-nav a{font-size:13px}}
+
+/* ---- 平板 ---- */
+@media(max-width:1040px){
+  .vision-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:clamp(240px,38vw,360px) 220px}
+  .vision-card-image{grid-column:1/-1;grid-row:1;order:-1}
+  .vision-card{padding:28px}
+  .vision-card-image{padding:0 !important}
+  .vision-card span{top:24px;left:28px;font-size:46px}
+  .vision-card h3{font-size:24px}
+}
+@media(max-width:980px){.honors-grid{grid-template-columns:repeat(2,1fr);gap:18px}.honor-body h3{font-size:20px}}
+@media(max-width:840px){
+  .hero{min-height:max(620px,100svh)}
+  .about-visual{min-height:clamp(420px,80vw,620px)}
+  .about-grid,.journey-grid,.contact-grid{gap:clamp(44px,8vw,70px)}
+  .project-grid{grid-auto-rows:clamp(220px,34vw,280px)}
+  .strength{min-height:auto;padding:clamp(80px,12vw,120px) 0}
+  .strength-grid{grid-template-columns:repeat(2,1fr)}
+  .strength-grid article{border-right:1px solid rgba(255,255,255,.2)}
+  .strength-grid article:nth-child(2n){border-right:0}
+  .strength-grid article:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
+  .strength-grid article:nth-last-child(-n+2){border-bottom:0}
+  .contact-form{padding:clamp(24px,5vw,42px)}
+  .primary-nav{padding:96px 28px 40px;overflow-y:auto}
+}
+
+/* ---- 手機 ---- */
+@media(max-width:620px){
+  .hero{min-height:max(560px,100svh)}
+  .hero h1{font-size:clamp(38px,12vw,50px)}
+  .hero-actions{max-width:none;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-actions .button{min-height:48px;padding:0 12px}
+  .section-kicker{font-size:11px;letter-spacing:.18em}
+  .fact{min-height:112px;padding:20px 16px}
+
+  /* 公司沿革：直式時間軸 */
+  .history-flow{grid-template-columns:1fr;gap:0;margin-top:34px;padding-left:22px;border-left:2px solid rgba(11,49,95,.18)}
+  .history-card,.history-card-accent{min-height:auto;padding:4px 0 26px 18px;border-top:0;background:transparent;box-shadow:none;color:inherit}
+  .history-card::before{content:"";position:absolute;left:-31px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+  .history-card-accent::before{border-color:var(--orange)}
+  .history-card-accent h3{color:var(--navy)}
+  .history-card-accent p{color:var(--muted);opacity:1}
+  .history-no{margin-bottom:6px}
+  .history-card h3{font-size:20px;margin-bottom:6px}
+
+  /* 主要業務：左右滑動卡片 */
+  .service-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;margin:40px calc(var(--gutter)*-1) 0;padding:0 var(--gutter) 6px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .service-grid::-webkit-scrollbar{display:none}
+  .service-card{scroll-snap-align:start;min-height:auto;padding:30px 24px !important;border:1px solid rgba(255,255,255,.15) !important;background:rgba(255,255,255,.03)}
+  .service-icon{width:58px;height:58px;margin:24px 0 26px}
+  .service-card h3{font-size:23px}
+  .services .container::after{content:"左右滑動查看更多  →";display:block;margin-top:16px;color:rgba(255,255,255,.45);font-size:12px;letter-spacing:.12em;text-align:right}
+
+  /* 工程實績：篩選列可橫向滑動、卡片比例 */
+  .project-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 4px;scrollbar-width:none}
+  .project-filters::-webkit-scrollbar{display:none}
+  .filter-button{flex:0 0 auto}
+  .projects-header{gap:22px;margin-bottom:30px}
+  .project-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}
+  .project-card{aspect-ratio:4/3}
+  .project-card-wide,.project-card-tall{grid-column:auto;grid-row:auto}
+  .project-overlay{padding:20px 20px}
+  .project-overlay strong{font-size:18px}
+
+  .honors-grid{grid-template-columns:1fr;gap:16px;margin-top:30px}
+  .honor-media{aspect-ratio:16/9}
+
+  .timeline li{padding:22px 0}
+  .timeline b{font-size:19px}
+
+  .strength-grid{grid-template-columns:1fr;margin-top:36px}
+  .strength-grid article{padding:24px 2px;border-right:0 !important;border-bottom:1px solid rgba(255,255,255,.2) !important}
+  .strength-grid article:last-child{border-bottom:0 !important}
+
+  .vision-header{margin-bottom:30px;gap:16px}
+  .vision-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:auto;gap:10px}
+  .vision-card-image{grid-column:1/-1;aspect-ratio:4/3}
+  .vision-card{min-height:170px;padding:22px 18px}
+  .vision-card:last-child{grid-column:1/-1;min-height:140px}
+  .vision-card span{top:18px;left:18px;font-size:34px}
+  .vision-card h3{font-size:21px}
+  .vision-card small{font-size:8px;letter-spacing:.1em}
+
+  .contact-locations{margin-top:30px}
+  .contact-locations address{font-size:16px}
+  .contact-locations .line-cta{width:100%;justify-content:center}
+  .contact-form input,.contact-form select,.contact-form textarea{font-size:16px}
+  .footer-main{padding:34px 0}
+  .project-modal{width:calc(100vw - 20px);max-height:calc(100svh - 20px);overflow-y:auto}
+}
+@media(max-width:340px){
+  .hero-actions{grid-template-columns:1fr}
+  .facts-grid .fact strong{font-size:26px}
+  .vision-grid{grid-template-columns:1fr}
+}
+
+/* 公司簡介四格：編號在上、標籤＋內容對齊、詞組不拆行 */
+.profile-facts{gap:14px}
+.profile-facts article{grid-template-columns:1fr;gap:0;min-height:0;padding:24px 24px 22px;align-content:start;border-top:3px solid var(--navy)}
+.profile-facts article > span{margin-bottom:10px}
+.profile-facts b{margin-bottom:12px;font-size:17px}
+.profile-facts small{display:grid;gap:8px;line-height:1.65;font-size:13.5px}
+.pf-line{display:grid;gap:1px}
+.pf-line em{font-style:normal;color:#8a959e;font-size:12px;letter-spacing:.04em}
+.pf-line > span{color:#3c4b57}
+.nw{white-space:nowrap;display:inline-block}
+@media(max-width:400px){.profile-facts article{padding:20px 18px}}
+</style>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -671,19 +798,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
           <div class="profile-facts reveal" aria-label="公司基本資料">
             <article>
               <span>01</span>
-              <div><b>成立與資本</b><small>成立日期：民國102年2月5日<br>資本額：新台幣3億5千萬元</small></div>
+              <div><b>成立與資本</b><small><span class="pf-line"><em>成立日期</em><span class="nw">民國102年2月5日</span></span><span class="pf-line"><em>資本額</em><span class="nw">新台幣3億5千萬元</span></span></small></div>
             </article>
             <article>
               <span>02</span>
-              <div><b>營造與專業部門</b><small>甲級營造<br>品管部門・勞安衛部門・工程部門</small></div>
+              <div><b>營造與專業部門</b><small><span class="pf-line"><em>營造等級</em><span class="nw">甲級營造</span></span><span class="pf-line"><em>專業部門</em><span><span class="nw">品管部門・</span><span class="nw">勞安衛部門・</span><span class="nw">工程部門</span></span></span></small></div>
             </article>
             <article>
               <span>03</span>
-              <div><b>主要據點</b><small>台南總公司：台南市安南區新吉一路38號</small></div>
+              <div><b>主要據點</b><small><span class="pf-line"><em>台南總公司</em><span><span class="nw">台南市安南區</span><span class="nw">新吉一路38號</span></span></span><span class="pf-line"><em>其他據點</em><span><span class="nw">新吉廠辦・</span><span class="nw">新吉工務所・</span><span class="nw">嘉義辦公室</span></span></span></small></div>
             </article>
             <article>
               <span>04</span>
-              <div><b>品質與企業形象</b><small>注重品質及勞工安全衛生<br>曾獲台南市政府經發局及出版社採訪</small></div>
+              <div><b>品質與企業形象</b><small><span class="pf-line"><em>經營原則</em><span class="nw">注重品質及勞工安全衛生</span></span><span class="pf-line"><em>媒體肯定</em><span><span class="nw">曾獲台南市政府經發局</span><span class="nw">及出版社採訪</span></span></span></small></div>
             </article>
           </div>
 
